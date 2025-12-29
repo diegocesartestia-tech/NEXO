@@ -1,5 +1,6 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import Layout from './components/Layout';
 import ChatMessage from './components/ChatMessage';
 import InsightsPanel from './components/InsightsPanel';
@@ -111,15 +112,17 @@ const App: React.FC = () => {
   };
 
   return (
-    <Layout 
-      aiName={aiName} 
-      onWhatsAppExport={handleWhatsAppExport}
-      onEditName={() => setIsEditingName(true)}
-    >
-      <div 
-        ref={scrollRef}
-        className="flex-1 overflow-y-auto px-5 pt-5 pb-40 scrollbar-hide"
+    <>
+      <SpeedInsights />
+      <Layout 
+        aiName={aiName} 
+        onWhatsAppExport={handleWhatsAppExport}
+        onEditName={() => setIsEditingName(true)}
       >
+        <div 
+          ref={scrollRef}
+          className="flex-1 overflow-y-auto px-5 pt-5 pb-40 scrollbar-hide"
+        >
         <div className="flex flex-col space-y-4 max-w-lg mx-auto">
           {messages.map(msg => (
             <ChatMessage key={msg.id} message={msg} />
@@ -198,7 +201,8 @@ const App: React.FC = () => {
           aiName={aiName}
         />
       )}
-    </Layout>
+      </Layout>
+    </>
   );
 };
 
