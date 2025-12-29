@@ -1,5 +1,6 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Layout from './components/Layout';
 import ChatMessage from './components/ChatMessage';
 import InsightsPanel from './components/InsightsPanel';
@@ -111,11 +112,13 @@ const App: React.FC = () => {
   };
 
   return (
-    <Layout 
-      aiName={aiName} 
-      onWhatsAppExport={handleWhatsAppExport}
-      onEditName={() => setIsEditingName(true)}
-    >
+    <>
+      <Analytics />
+      <Layout 
+        aiName={aiName} 
+        onWhatsAppExport={handleWhatsAppExport}
+        onEditName={() => setIsEditingName(true)}
+      >
       <div 
         ref={scrollRef}
         className="flex-1 overflow-y-auto px-5 pt-5 pb-40 scrollbar-hide"
@@ -199,6 +202,7 @@ const App: React.FC = () => {
         />
       )}
     </Layout>
+    </>
   );
 };
 
