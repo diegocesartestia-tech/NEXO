@@ -1,5 +1,6 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import Layout from './components/Layout';
 import ChatMessage from './components/ChatMessage';
 import InsightsPanel from './components/InsightsPanel';
@@ -198,6 +199,8 @@ const App: React.FC = () => {
           aiName={aiName}
         />
       )}
+      
+      <SpeedInsights />
     </Layout>
   );
 };
